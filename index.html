@@ -45,60 +45,58 @@ h1{margin:0 0 12px;font-size:1.55rem;line-height:1.05}
 <div class="timerPanel"><div class="timerInner"><div class="timerMain"><span id="timer">02:00</span><small>INTERVALO</small></div><button class="tbtn yellow" id="startBtn" onclick="toggleTimer()">INICIAR</button></div></div>
 <script>
 const workouts={
- A:{tab:'TREINO A',label:'TREINO A - PORTÃO',exercises:[
-  {id:'a_barra_1511',name:'BARRA LIVRE SUPINADA',target:'3×1 TENTATIVA MÁXIMA',load:null,unit:'',sets:[1,1,1],rest:240,note:'INTERVALO: 4:00'},
-  {id:'a_graviton_35_1511',name:'GRÁVITON SUPINADO',target:'4×3',load:35,unit:'KG',sets:[3,3,3,3],rest:210,note:'ASSISTÊNCIA: 35 KG • INTERVALO: 3:30'},
-  {id:'a_puxada_50_1511',name:'PUXADA FRONTAL SUPINADA',target:'3×6',load:50,unit:'KG',sets:[6,6,6],rest:150,note:'INTERVALO: 2:30'},
-  {id:'a_remada_70_1511',name:'REMADA ARTICULADA NEUTRA',target:'2×8',load:70,unit:'KG',sets:[8,8],rest:120,note:'INTERVALO: 2:00'},
-  {id:'a_rosca_12_1511',name:'ROSCA SUPINADA COM HALTERES',target:'3×8',load:12,unit:'KG',sets:[8,8,8],rest:120,note:'12 KG CADA HALTER • INTERVALO: 2:00'}
- ],cardio:{title:'CARDIO — FINAL DO TREINO',lines:['CAMINHADA <strong>30 MIN A 5,7 KM/H</strong>']}},
- B:{tab:'TREINO B',label:'TREINO B - SÃO LÉO',exercises:[
-  {id:'b_leg_80_1511',name:'LEG PRESS 45°',target:'2×10',load:80,unit:'KG',sets:[10,10],rest:120,note:'INTERVALO: 2:00'},
-  {id:'b_flexora_50_1511',name:'MESA FLEXORA',target:'2×10',load:50,unit:'KG',sets:[10,10],rest:120,note:'INTERVALO: 2:00'},
-  {id:'b_afundo_10_1511',name:'AFUNDO COM HALTERES',target:'2×8 POR PERNA',load:10,unit:'KG',sets:[8,8],rest:120,note:'10 KG CADA HALTER • INTERVALO: 2:00'},
-  {id:'b_pant_10_1511',name:'PANTURRILHA SENTADA',target:'2×15',load:10,unit:'KG',sets:[15,15],rest:120,note:'INTERVALO: 2:00'}
- ],cardio:{title:'CORRIDA — FINAL DO TREINO',lines:['AQUECIMENTO <strong>8 MIN A 5,7 KM/H</strong>','CORRIDA <strong>3×5 MIN A 9 KM/H</strong>','RECUPERAÇÃO <strong>3 MIN A 5,5 KM/H ENTRE OS BLOCOS</strong>']}},
- Q:{tab:'TREINO CASA',label:'TREINO CASA',exercises:[
-  {id:'q_assistida_1511',name:'BARRA SUPINADA COM MÍNIMA AJUDA DOS PÉS',target:'3×3',load:null,unit:'',sets:[3,3,3],rest:150,note:'USE APENAS A AJUDA NECESSÁRIA • INTERVALO: 2:30'},
-  {id:'q_escapular_1511',name:'ELEVAÇÃO ESCAPULAR PENDURADO NA BARRA',target:'2×5',load:null,unit:'',sets:[5,5],rest:120,note:'BRAÇOS ESTENDIDOS; ABAIXE OS OMBROS E ELEVE O CORPO ALGUNS CENTÍMETROS • INTERVALO: 2:00'},
-  {id:'q_iso_alto_1511',name:'ISOMETRIA COM QUEIXO ACIMA DA BARRA',target:'2×8 S',load:null,unit:'',sets:[8,8],rest:120,note:'INTERVALO: 2:00'},
-  {id:'q_iso90_1511',name:'ISOMETRIA COM COTOVELOS A ~90°',target:'2×5 S',load:null,unit:'',sets:[5,5],rest:120,note:'INTERVALO: 2:00'},
-  {id:'q_remador_1511',name:'ABDOMINAL REMADOR',target:'2×15',load:null,unit:'',sets:[15,15],rest:120,note:'TREINO LEVE • INTERVALO: 2:00'}
+ M:{tab:'SEGUNDA',label:'SEGUNDA — 30/11 • ACADEMIA PORTÃO',exercises:[
+  {id:'m_aquec_3011',name:'AQUECIMENTO BARRA',target:'5 MIN',load:null,unit:'',sets:[1],rest:300,note:'AO CONCLUIR, INICIA INTERVALO DE 5:00',buttonText:'AQUECIMENTO BARRA'},
+  {id:'m_barra_3011',name:'BARRA LIVRE SUPINADA',target:'1 SÉRIE MÁXIMA',load:null,unit:'',sets:[1],rest:240,note:'DESCANSO: 4:00'},
+  {id:'m_graviton_3011',name:'GRÁVITON SUPINADO',target:'4×3',load:30,unit:'KG',sets:[3,3,3,3],rest:240,note:'ASSISTÊNCIA: 30 KG • DESCANSO: 4:00'},
+  {id:'m_puxada_3011',name:'PUXADA FRONTAL SUPINADA',target:'3×6',load:50,unit:'KG',sets:[6,6,6],rest:180,note:'DESCANSO: 3:00'},
+  {id:'m_remada_3011',name:'REMADA ARTICULADA NEUTRA',target:'2×8',load:70,unit:'KG',sets:[8,8],rest:150,note:'DESCANSO: 2:30'},
+  {id:'m_rosca_3011',name:'ROSCA SUPINADA COM HALTERES',target:'2×8',load:12,unit:'KG',sets:[8,8],rest:120,note:'12 KG CADA HALTER • DESCANSO: 2:00'}
+ ],cardio:{title:'ESTEIRA — FINAL DO TREINO',lines:['CAMINHADA LEVE <strong>10 MIN</strong>']}},
+
+ T:{tab:'TERÇA',label:'TERÇA — 01/12 • ACADEMIA SÃO LEOPOLDO',exercises:[
+  {id:'t_corrida_0112',name:'CORRIDA NA ESTEIRA',target:'5×400 M',load:null,unit:'',sets:[1,1,1,1,1],rest:150,note:'TIROS 1–3: 400 M EM 2:25 • TIROS 4–5: 400 M EM 2:20 • INTERVALO: 2:30 CAMINHANDO'}
+ ],cardio:{title:'CORRIDA — ORDEM DO TREINO',lines:['AQUECIMENTO <strong>10 MIN CAMINHANDO</strong>','TIRO 1 <strong>400 M • 2:25</strong>','INTERVALO <strong>2:30 CAMINHANDO</strong>','TIRO 2 <strong>400 M • 2:25</strong>','INTERVALO <strong>2:30 CAMINHANDO</strong>','TIRO 3 <strong>400 M • 2:25</strong>','INTERVALO <strong>2:30 CAMINHANDO</strong>','TIRO 4 <strong>400 M • 2:20</strong>','INTERVALO <strong>2:30 CAMINHANDO</strong>','TIRO 5 <strong>400 M • 2:20</strong>','CAMINHADA FINAL <strong>10 MIN</strong>','MOBILIDADE LEVE DE TORNOZELOS E QUADRIL <strong>5 MIN</strong>']}},
+
+ Q:{tab:'QUARTA',label:'QUARTA — 02/12 • CASA',exercises:[
+  {id:'q_remador_max_0212',name:'ABDOMINAL REMADOR',target:'1× MÁXIMO • 1 MINUTO',load:null,unit:'',sets:[1],rest:300,note:'APÓS O TESTE, DESCANSO: 5:00'},
+  {id:'q_remador_vol_0212',name:'ABDOMINAL REMADOR',target:'2×15',load:null,unit:'',sets:[15,15],rest:120,note:'DESCANSO: 2:00'}
  ]},
- C:{tab:'TREINO C',label:'TREINO C - PORTÃO',exercises:[
-  {id:'c_barra_1511',name:'BARRA LIVRE SUPINADA',target:'2×1 TENTATIVA MÁXIMA',load:null,unit:'',sets:[1,1],rest:240,note:'INTERVALO: 4:00'},
-  {id:'c_graviton_40_1511',name:'GRÁVITON SUPINADO',target:'4×4',load:40,unit:'KG',sets:[4,4,4,4],rest:180,note:'ASSISTÊNCIA: 40 KG • INTERVALO: 3:00'},
-  {id:'c_puxada_50_1511',name:'PUXADA FRONTAL SUPINADA',target:'3×8',load:50,unit:'KG',sets:[8,8,8],rest:150,note:'INTERVALO: 2:30'},
-  {id:'c_rosca_10_1511',name:'ROSCA SUPINADA COM HALTERES',target:'2×10',load:10,unit:'KG',sets:[10,10],rest:120,note:'10 KG CADA HALTER • INTERVALO: 2:00'}
- ],cardio:{title:'CARDIO — FINAL DO TREINO',lines:['CAMINHADA <strong>30 MIN A 5,7 KM/H</strong>']}},
- D:{tab:'TREINO D',label:'TREINO D - SÃO LÉO',exercises:[
-  {id:'d_hammer_40_1511',name:'HAMMER CHEST PRESS',target:'2×10',load:40,unit:'KG',sets:[10,10],rest:120,note:'INTERVALO: 2:00'},
-  {id:'d_inclinado_40_1511',name:'SUPINO INCLINADO ARTICULADO',target:'2×10',load:40,unit:'KG',sets:[10,10],rest:120,note:'INTERVALO: 2:00'},
-  {id:'d_triceps_50_1511',name:'TRÍCEPS PULLEY',target:'2×10',load:50,unit:'KG',sets:[10,10],rest:120,note:'INTERVALO: 2:00'},
-  {id:'d_abd_cross_70_1511',name:'ABDÔMEN SUPRA NO CROSS EM PÉ',target:'2×15',load:70,unit:'KG',sets:[15,15],rest:120,note:'INTERVALO: 2:00'}
- ],cardio:{title:'CARDIO — FINAL DO TREINO',lines:['CAMINHADA <strong>20 MIN A 5,7 KM/H</strong>']}},
- S:{tab:'SÁBADO',label:'SÁBADO',exercises:[
-  {id:'s_assistida_1511',name:'BARRA SUPINADA COM MÍNIMA AJUDA DOS PÉS',target:'3×3',load:null,unit:'',sets:[3,3,3],rest:180,note:'MOVIMENTO COMPLETO • INTERVALO: 3:00'},
-  {id:'s_isoalto_1511',name:'ISOMETRIA COM QUEIXO ACIMA DA BARRA',target:'2×8 S',load:null,unit:'',sets:[8,8],rest:120,note:'INTERVALO: 2:00'},
-  {id:'s_negativa_1511',name:'NEGATIVA SUPINADA',target:'2×1 • 10 S DESCENDO',load:null,unit:'',sets:[1,1],rest:180,note:'10 SEGUNDOS EM CADA DESCIDA • INTERVALO: 3:00'},
-  {id:'s_salto_1511',name:'SALTO HORIZONTAL PARADO',target:'5×2',load:null,unit:'',sets:[2,2,2,2,2],rest:120,note:'MÁXIMA QUALIDADE E DISTÂNCIA • INTERVALO: 2:00'},
-  {id:'s_abdmax_1511',name:'ABDOMINAL REMADOR',target:'1× MÁXIMO • TEMPO: 1 MINUTO',load:null,unit:'',sets:[1],rest:180,note:'FAÇA O MAIOR NÚMERO DE REPETIÇÕES VÁLIDAS EM 60 SEGUNDOS'},
-  {id:'s_abdvol_1511',name:'ABDOMINAL REMADOR',target:'2×15',load:null,unit:'',sets:[15,15],rest:120,note:'APÓS O TESTE MÁXIMO • INTERVALO: 2:00'}
- ],cardio:{title:'CORRIDA — TAF',lines:['AQUECIMENTO LEVE <strong>8 MIN</strong>','CORRIDA <strong>5×400 M • ALVO 2:30 POR VOLTA</strong>','RECUPERAÇÃO <strong>2:30 CAMINHANDO ENTRE OS 400 M</strong>','CAMINHADA FINAL <strong>5 MIN</strong>']}}
+
+ C:{tab:'QUINTA',label:'QUINTA — 03/12 • ACADEMIA PORTÃO',exercises:[
+  {id:'c_aquec_0312',name:'AQUECIMENTO BARRA',target:'5 MIN',load:null,unit:'',sets:[1],rest:300,note:'AO CONCLUIR, INICIA INTERVALO DE 5:00',buttonText:'AQUECIMENTO BARRA'},
+  {id:'c_graviton_0312',name:'GRÁVITON SUPINADO',target:'5×2',load:25,unit:'KG',sets:[2,2,2,2,2],rest:240,note:'ASSISTÊNCIA: 25 KG • DESCANSO: 4:00'},
+  {id:'c_puxada_0312',name:'PUXADA FRONTAL SUPINADA',target:'3×6',load:50,unit:'KG',sets:[6,6,6],rest:180,note:'DESCANSO: 3:00'},
+  {id:'c_remada_0312',name:'REMADA ARTICULADA NEUTRA',target:'2×8',load:70,unit:'KG',sets:[8,8],rest:150,note:'DESCANSO: 2:30'},
+  {id:'c_rosca_0312',name:'ROSCA SUPINADA COM HALTERES',target:'2×8',load:12,unit:'KG',sets:[8,8],rest:120,note:'12 KG CADA HALTER • DESCANSO: 2:00'}
+ ],cardio:{title:'ESTEIRA — FINAL DO TREINO',lines:['CAMINHADA LEVE <strong>10 MIN</strong>']}},
+
+ D:{tab:'SEXTA',label:'SEXTA — 04/12 • ACADEMIA SÃO LEOPOLDO',exercises:[
+  {id:'d_hammer_0412',name:'HAMMER CHEST PRESS',target:'2×10',load:40,unit:'KG',sets:[10,10],rest:120,note:'DESCANSO: 2:00'},
+  {id:'d_inclinado_0412',name:'SUPINO INCLINADO ARTICULADO',target:'2×10',load:40,unit:'KG',sets:[10,10],rest:120,note:'DESCANSO: 2:00'},
+  {id:'d_triceps_0412',name:'TRÍCEPS PULLEY',target:'2×10',load:50,unit:'KG',sets:[10,10],rest:120,note:'DESCANSO: 2:00'},
+  {id:'d_abd_cabo_0412',name:'ABDOMINAL NO CABO',target:'2×15',load:null,unit:'',sets:[15,15],rest:120,note:'DESCANSO: 2:00'}
+ ],cardio:{title:'ESTEIRA — FINAL DO TREINO',lines:['CAMINHADA <strong>20 MIN</strong>']}},
+
+ S:{tab:'SÁBADO PISTA',label:'SÁBADO PISTA — 05/12 • TREINO EXTERNO',exercises:[
+  {id:'s_barra_0512',name:'BARRA SUPINADA',target:'1 ÚNICA SÉRIE MÁXIMA',load:null,unit:'',sets:[1],rest:480,note:'APÓS A SÉRIE, DESCANSO: 8:00'},
+  {id:'s_salto_0512',name:'IMPULSÃO HORIZONTAL',target:'4 TENTATIVAS',load:null,unit:'',sets:[1,1,1,1],rest:90,note:'DESCANSO ENTRE TENTATIVAS: 1:30'},
+  {id:'s_remador_0512',name:'ABDOMINAL REMADOR',target:'1× MÁXIMO • 1 MINUTO',load:null,unit:'',sets:[1],rest:600,note:'APÓS O TESTE, DESCANSO: 10:00'}
+ ],cardio:{title:'SÁBADO PISTA — TESTE COMPLETO',lines:['AQUECIMENTO <strong>CAMINHADA OU TROTE LEVE • 10 MIN</strong>','BARRA SUPINADA <strong>1 SÉRIE MÁXIMA</strong>','IMPULSÃO HORIZONTAL <strong>4 TENTATIVAS • 1:30 ENTRE TENTATIVAS</strong>','ABDOMINAL REMADOR <strong>1 MINUTO MÁXIMO</strong>','CORRIDA <strong>12 MINUTOS CONTÍNUOS</strong>','REGISTRAR <strong>DISTÂNCIA TOTAL</strong>']}}
 };
 
-const order=['A','B','Q','C','D','S'];
-let current='A';
-function storageKey(k){return 'taf_1511_'+k}
+const order=['M','T','Q','C','D','S'];
+let current='M';
+function storageKey(k){return 'taf_3011_'+k}
 function buildTabs(){const host=document.getElementById('tabs');host.innerHTML='';order.forEach(k=>{const b=document.createElement('button');b.className='tab'+(k===current?' active':'');b.textContent=workouts[k].tab;b.onclick=()=>{saveState(current);current=k;render();window.scrollTo({top:0,behavior:'smooth'})};host.appendChild(b)})}
 function render(){buildTabs();const w=workouts[current],app=document.getElementById('app');app.innerHTML=`<div class="hero"><h1>${w.label}</h1><div class="progress"><div class="bar" id="progressBar"></div></div><div class="progressText" id="progressText">0% CONCLUÍDO</div></div><div class="sectionTitle">EXERCÍCIOS</div><div id="exerciseHost"></div><div id="cardioHost"></div><div class="actions"><button class="action" onclick="saveState(current)">SALVAR</button><button class="action alt" onclick="resetWorkout()">ZERAR ${w.tab}</button></div>`;
- const host=document.getElementById('exerciseHost');w.exercises.forEach(ex=>{const card=document.createElement('div');card.className='card';const loadHtml=ex.load===null?'':`<label class="loadBox"><input type="number" step="0.5" id="load-${ex.id}" value="${ex.load}" onchange="saveState(current)"><span>${ex.unit}</span></label>`;card.innerHTML=`<div class="cardTop"><div><div class="exerciseName">${ex.name}</div><div class="target">${ex.target}</div></div>${loadHtml}</div><div class="sets">${ex.sets.map((rep,i)=>`<div class="setRow"><div class="setLabel">SÉRIE ${i+1}</div><button class="setBtn" id="btn-${ex.id}-${i}" onclick="toggleSet('${ex.id}',${i},${ex.rest})">PRONTO</button></div>`).join('')}</div><div class="note">${ex.note}</div>`;host.appendChild(card)});
- const ch=document.getElementById('cardioHost');if(w.cardio){ch.innerHTML=`<div class="cardioCard"><div class="cardioTitle">${w.cardio.title}</div>${w.cardio.lines.map(line=>`<div class="cardioLine">${line}</div>`).join('')}</div>`}
+ const host=document.getElementById('exerciseHost');w.exercises.forEach(ex=>{const card=document.createElement('div');card.className='card';const loadHtml=ex.load===null?'':`<label class="loadBox"><input type="number" step="0.5" id="load-${ex.id}" value="${ex.load}" onchange="saveState(current)"><span>${ex.unit}</span></label>`;card.innerHTML=`<div class="cardTop"><div><div class="exerciseName">${ex.name}</div><div class="target">${ex.target}</div></div>${loadHtml}</div><div class="sets">${ex.sets.map((rep,i)=>`<div class="setRow"><div class="setLabel">${ex.buttonText && ex.sets.length===1?'TEMPO':('SÉRIE '+(i+1))}</div><button class="setBtn" data-base="${ex.buttonText||'PRONTO'}" id="btn-${ex.id}-${i}" onclick="toggleSet('${ex.id}',${i},${ex.rest||0})">${ex.buttonText||'PRONTO'}</button></div>`).join('')}</div><div class="note">${ex.note||''}</div>`;host.appendChild(card)});
+ const ch=document.getElementById('cardioHost');if(w.cardio){ch.innerHTML=`<div class="cardioCard"><div class="cardioTitle">${w.cardio.title}</div>${w.cardio.lines.map(line=>`<div class="cardioLine">${line}</div>`).join('')}</div>`}else{ch.innerHTML=''}
  loadState(current);updateProgress()}
-function toggleSet(id,i,rest){const b=document.getElementById(`btn-${id}-${i}`);b.classList.toggle('done');const done=b.classList.contains('done');b.textContent=done?'PRONTO ✓':'PRONTO';if(done){setTimer(rest||120);startTimer()}saveState(current);updateProgress()}
+function toggleSet(id,i,rest){const b=document.getElementById(`btn-${id}-${i}`);b.classList.toggle('done');const done=b.classList.contains('done');const base=b.dataset.base||'PRONTO';b.textContent=done?base+' ✓':base;if(done&&rest>0){setTimer(rest);startTimer()}saveState(current);updateProgress()}
 function updateProgress(){const all=[...document.querySelectorAll('.setBtn')],done=all.filter(x=>x.classList.contains('done')).length,total=all.length,pct=total?Math.round(done/total*100):0;document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').textContent=`${pct}% CONCLUÍDO • ${done}/${total}`}
 function saveState(k){const w=workouts[k],state={};w.exercises.forEach(ex=>{state[ex.id]={load:ex.load===null?null:document.getElementById(`load-${ex.id}`)?.value,sets:ex.sets.map((_,i)=>({done:document.getElementById(`btn-${ex.id}-${i}`)?.classList.contains('done')||false}))}});localStorage.setItem(storageKey(k),JSON.stringify(state))}
-function loadState(k){const raw=localStorage.getItem(storageKey(k));if(!raw)return;try{const s=JSON.parse(raw),w=workouts[k];w.exercises.forEach(ex=>{const item=s[ex.id];if(!item)return;if(ex.load!==null&&document.getElementById(`load-${ex.id}`))document.getElementById(`load-${ex.id}`).value=item.load??ex.load;ex.sets.forEach((_,i)=>{const st=item.sets?.[i];if(!st)return;const b=document.getElementById(`btn-${ex.id}-${i}`);if(st.done&&b){b.classList.add('done');b.textContent='PRONTO ✓'}})})}catch(e){}}
+function loadState(k){const raw=localStorage.getItem(storageKey(k));if(!raw)return;try{const s=JSON.parse(raw),w=workouts[k];w.exercises.forEach(ex=>{const item=s[ex.id];if(!item)return;if(ex.load!==null&&document.getElementById(`load-${ex.id}`))document.getElementById(`load-${ex.id}`).value=item.load??ex.load;ex.sets.forEach((_,i)=>{const st=item.sets?.[i];if(!st)return;const b=document.getElementById(`btn-${ex.id}-${i}`);if(st.done&&b){b.classList.add('done');const base=b.dataset.base||'PRONTO';b.textContent=base+' ✓'}})})}catch(e){}}
 function resetWorkout(){if(!confirm(`ZERAR TODAS AS MARCAÇÕES DO ${workouts[current].label}?`))return;localStorage.removeItem(storageKey(current));render()}
 let remaining=120,timerInt=null,running=false;function renderTimer(){const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');document.getElementById('timer').textContent=`${m}:${s}`}
 function setTimer(sec){remaining=sec;renderTimer()}function startTimer(){if(timerInt)clearInterval(timerInt);running=true;document.getElementById('startBtn').textContent='PAUSAR';timerInt=setInterval(()=>{if(remaining>0){remaining--;renderTimer()}else{clearInterval(timerInt);timerInt=null;running=false;document.getElementById('startBtn').textContent='INICIAR';if(navigator.vibrate)navigator.vibrate([180,120,180])}},1000)}
