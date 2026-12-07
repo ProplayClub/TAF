@@ -1,4 +1,4 @@
-const CACHE = 'taf-treinos-v7-3011';
+const CACHE = 'taf-treinos-v12-0712';
 const ASSETS = [
   './',
   './index.html',
